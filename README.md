@@ -55,5 +55,6 @@ Open `script.js` and edit `SITE_CONFIG` at the top of the file:
 
 1. Push this repository (with `index.html`, `style.css`, `script.js`, and `media/` at the root) to GitHub on the `main` branch.
 2. Go to **Repository → Settings → Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch**, choose `main` and `/ (root)`, and click **Save**.
-4. Note: GitHub has a 100 MB per-file limit (keep videos compressed in H.264 MP4 format).
+3. Under **Build and deployment**, select **GitHub Actions** as the source.
+4. The workflow in `.github/workflows/pages.yml` deploys the site automatically after pushes to `main`. Check the **Actions** tab for deployment status.
+5. Note: GitHub has a 100 MB per-file limit (keep videos compressed in H.264 MP4 format).
