@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07080d">
+  <title>Happy Birthday, Ladduu ❤️ | Our Spider-Verse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background Music -->
+  <audio id="bgMusic" src="media/Edd_Sheeran_-_Perfect_(mp3.pm).mp3" loop preload="auto"></audio>
+
+  <!-- Global Cinematic Background Stage (Individual per-section background video / photo / slideshow / gradient) -->
+  <div id="bgStage" class="bg-stage" aria-hidden="true">
+    <div id="bgGradient" class="bg-layer bg-gradient is-visible"></div>
+    <video id="bgVideoAmbient" class="bg-layer bg-video-ambient" autoplay muted loop playsinline></video>
+    <video id="bgVideo" class="bg-layer bg-video" autoplay muted loop playsinline></video>
+    <div id="bgImage" class="bg-layer bg-image"></div>
+    <div id="bgSlideshow" class="bg-layer bg-slideshow">
+      <div class="slide-frame active" id="slideA"></div>
+      <div class="slide-frame" id="slideB"></div>
+    </div>
+    <div id="bgOverlay" class="bg-overlay"></div>
+    <div class="bg-web-pattern"></div>
+    <div class="bg-corner-web bg-corner-web-tl"></div>
+    <div class="bg-corner-web bg-corner-web-br"></div>
+  </div>
+
+  <!-- Floating Red & Blue Particles Canvas -->
+  <canvas id="spiderParticles" class="spider-particles" aria-hidden="true"></canvas>
+
+  <!-- Swinging Spider-Man Silhouette Decoration -->
+  <div class="spider-swing-wrap" aria-hidden="true">
+    <div class="swing-thread"></div>
+    <svg class="swing-spidey" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="60" r="54" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <path d="M60 22C50 22 44 31 44 41C44 50 49 58 60 58C71 58 76 50 76 41C76 31 70 22 60 22Z" fill="#e62429" stroke="#ffffff" stroke-width="2"/>
+      <path d="M51 37C53 34 57 36 58 41C55 42 52 41 51 37Z" fill="#ffffff"/>
+      <path d="M69 37C67 34 63 36 62 41C65 42 68 41 69 37Z" fill="#ffffff"/>
+      <path d="M47 61L60 56L73 61L77 83L60 95L43 83L47 61Z" fill="#1768ac" stroke="#ffffff" stroke-width="1.5"/>
+      <path d="M53 60L60 72L67 60L64 81L60 88L56 81L53 60Z" fill="#e62429"/>
+      <path d="M60 66L57 72L60 78L63 72L60 66Z" fill="#07080d"/>
+    </svg>
+  </div>
+
+  <!-- Web-Shoot Transition Overlay -->
+  <div id="webTransition" class="web-transition" aria-hidden="true">
+    <svg class="web-burst-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="rgba(255,255,255,0.85)" stroke-width="2">
+        <line x1="200" y1="200" x2="200" y2="10"/>
+        <line x1="200" y1="200" x2="334" y2="66"/>
+        <line x1="200" y1="200" x2="390" y2="200"/>
+        <line x1="200" y1="200" x2="334" y2="334"/>
+        <line x1="200" y1="200" x2="200" y2="390"/>
+        <line x1="200" y1="200" x2="66" y2="334"/>
+        <line x1="200" y1="200" x2="10" y2="200"/>
+        <line x1="200" y1="200" x2="66" y2="66"/>
+        <circle cx="200" cy="200" r="45"/>
+        <circle cx="200" cy="200" r="95"/>
+        <circle cx="200" cy="200" r="145"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Password Gate (Preserved Existing Feature) -->
+  <div id="passwordScreen" class="gate">
+    <div class="gate-card glass-card">
+      <div class="spider-emblem spider-web-logo" aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="webStroke" x1="10" y1="10" x2="110" y2="110" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff4454"/>
+              <stop offset="50%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#4ea8ff"/>
+            </linearGradient>
+          </defs>
+          <!-- Outer Glow Ring -->
+          <circle cx="60" cy="60" r="54" stroke="url(#webStroke)" stroke-width="2" stroke-opacity="0.55"/>
+          <!-- Radial Web Strands -->
+          <g stroke="url(#webStroke)" stroke-width="2" stroke-linecap="round">
+            <line x1="60" y1="8" x2="60" y2="112"/>
+            <line x1="8" y1="60" x2="112" y2="60"/>
+            <line x1="23" y1="23" x2="97" y2="97"/>
+            <line x1="97" y1="23" x2="23" y2="97"/>
+          </g>
+          <!-- Concentric Spider-Web Loops -->
+          <g stroke="rgba(255,255,255,0.88)" stroke-width="1.7" fill="none">
+            <path d="M60 44 Q67 47 71 49 Q74 55 76 60 Q73 67 71 71 Q65 74 60 76 Q53 73 49 71 Q46 65 44 60 Q47 53 49 49 Q55 46 60 44 Z"/>
+            <path d="M60 28 Q74 33 83 37 Q88 49 92 60 Q87 74 83 83 Q71 88 60 92 Q46 87 37 83 Q32 71 28 60 Q33 46 37 37 Q49 32 60 28 Z"/>
+            <path d="M60 12 Q81 19 94 26 Q102 42 108 60 Q101 81 94 94 Q78 102 60 108 Q39 101 26 94 Q18 78 12 60 Q19 39 26 26 Q42 18 60 12 Z"/>
+          </g>
+          <!-- Glowing Center Heart/Drop -->
+          <circle cx="60" cy="60" r="5.5" fill="#ff4454" stroke="#ffffff" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <p class="eyebrow">A LITTLE SECRET UNIVERSE</p>
+      <h1>Only for <span>Ladduu</span></h1>
+      <p class="muted">Enter our secret password to unlock your Birthday surprise.</p>
+      <form id="passwordForm">
+        <input id="passwordInput" type="password" placeholder="Our secret password" autocomplete="off" required>
+        <button class="btn btn-spidey" type="submit">Unlock My Surprise <span>↗</span></button>
+      </form>
+      <p id="passwordHint" class="tiny muted">Hint: choose a password only you two know.</p>
+    </div>
+  </div>
+
+  <!-- Main Website Shell -->
+  <div id="site" class="site hidden">
+    <!-- Persistent Cinematic Header & Navigation Controls -->
+    <header class="top-nav">
+      <button type="button" class="brand" id="brandHomeBtn" aria-label="Go to Welcome section">
+        <span class="brand-web">🕸️</span>
+        <span class="brand-text">OUR LITTLE UNIVERSE</span>
+      </button>
+
+      <div class="nav-center">
+        <button type="button" class="nav-arrow" id="prevSectionTop" aria-label="Previous section">‹</button>
+        <button type="button" class="nav-pill" id="openNavDrawer" aria-expanded="false" aria-controls="navDrawer">
+          <span class="nav-pill-num" id="currentNavNum">01 / 18</span>
+          <span class="nav-pill-title" id="currentNavTitle">Welcome</span>
+          <span class="nav-pill-caret">▾</span>
+        </button>
+        <button type="button" class="nav-arrow" id="nextSectionTop" aria-label="Next section">›</button>
+      </div>
+
+      <div class="nav-right">
+        <button type="button" class="btn-nav-menu" id="toggleMenuBtn" aria-label="Open all 18 sections">
+          <span class="menu-grid-icon">⊞</span>
+          <span>1–18 Chapters</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Slide-down / Overlay Spider-Man 1-18 Navigation Panel -->
+    <aside id="navDrawer" class="nav-drawer hidden" aria-label="All 18 Birthday Chapters">
+      <div class="nav-drawer-inner glass-card">
+        <div class="nav-drawer-header">
+          <div>
+            <p class="eyebrow">SPIDER-VERSE CHAPTERS</p>
+            <h2>Choose Any Chapter (1–18)</h2>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <a href="customizer.html" class="btn btn-glass btn-sm">🎨 Upload Media</a>
+            <button type="button" class="close-btn" id="closeNavDrawer" aria-label="Close navigation panel">✕</button>
+          </div>
+        </div>
+        <div id="navGrid" class="nav-grid"></div>
+      </div>
+    </aside>
+
+    <!-- Quick Number Strip (1 to 18) for Rapid Switching -->
+    <nav class="quick-bar" aria-label="Quick section numbers 1 to 18">
+      <div id="quickBarTrack" class="quick-bar-track"></div>
+    </nav>
+
+    <!-- MAIN CONTENT CONTAINER (All 18 Sections) -->
+    <main id="sectionsContainer" class="sections-container">
+
+      <!-- SECTION 1: WELCOME (LANDING PAGE) -->
+      <section class="page-section active" id="section-1" data-section="1">
+        <div class="hero-content">
+          <div class="spidey-badge">
+            <span class="pulse-dot"></span>
+            FOR MY LOVED ONE's BIRTHDAY ._. 
+          </div>
+          <h1 class="hero-title">
+            HAPPIEST BIRTHDAY<br>
+            <span class="gradient-name">LADDUU</span> <span class="heart-beat">❤️</span>
+          </h1>
+          <p class="hero-subtitle">"In a universe full of people, you're my favourite loved one's."</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-spidey" id="enterWorldBtn">
+              Enter Our World <span>→</span>
+            </button>
+            <button type="button" class="btn btn-glass" id="replayMomentBtn">
+              Replay the Moment <span>↻</span>
+            </button>
+          </div>
+          <div class="hero-meta-cards">
+            <div class="mini-stat glass-card">
+              <span class="mini-stat-val">18</span>
+              <span class="mini-stat-lbl">Chapters For You</span>
+            </div>
+            <div class="mini-stat glass-card">
+              <span class="mini-stat-val">∞</span>
+              <span class="mini-stat-lbl">Memories & Love</span>
+            </div>
+            <div class="mini-stat glass-card">
+              <span class="mini-stat-val">My</span>
+              <span class="mini-stat-lbl">Favourite Person</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: OUR BEGINNING -->
+      <section class="page-section" id="section-2" data-section="2">
+        <div class="section-inner">
+          <div class="section-header">
+            <p class="section-kicker">02 / OUR BEGINNING</p>
+            <h2 class="section-title">Not Just Your Birthday.<br><em>It's My Favourite Day.</em></h2>
+            <p class="section-lead">Because you're the First Girl I Ever Met ._. </p>
+          </div>
+          <div class="two-col-grid">
+            <article class="glass-card feature-card">
+              <div class="card-icon red-glow">🕷️</div>
+              <h3>24 November 2022 • 7:43 PM</h3>
+              <p>That exact minute was the very first time I talked to you. You were my senior, and I had no idea that one simple conversation at 7:43 PM would quietly turn into my favourite chapter in the whole universe.From Strangers to Friends to Bestfriends to Life Partners ._. </p>
+              <p class="muted-note">Take your time exploring all 18 chapters—every single page holds a piece of our journey.</p>
+            </article>
+            <article class="glass-card feature-card">
+              <div class="card-icon blue-glow">✨</div>
+              <h3>Why You're My Favourite One's ?</h3>
+              <p>In a world full of noise and chaos, you bring warmth, comfort, and magic into every ordinary day. Just being around you feels like home.</p>
+              <div class="tag-row">
+                <span class="spidey-tag">My Fighting Partner </span>
+                <span class="spidey-tag">My Best Friend </span>
+                <span class="spidey-tag">My Favourite Person </span>
+                <span class="spidey-tag">My girl </span>
+                <span class="spidey-tag">My Ladduu ❤️</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: BEAUTIFUL MEMORIES (Background Slideshow) -->
+      <section class="page-section" id="section-3" data-section="3">
+        <div class="section-inner">
+          <div class="section-header">
+            <p class="section-kicker">03 / BEAUTIFUL MEMORIES</p>
+            <h2 class="section-title">Little Moments,<br><em>Big Feelings.</em></h2>
+            <p class="section-lead">Our journey through time, captured in frames that speak volumes.</p>
+          </div>
+          <div class="cards-grid-3" id="beautifulMemoriesGrid">
+            <!-- Populated dynamically from SITE_CONFIG.beautifulMemories -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: OUR STORY IN MOTION (Multiple Video Options + Modal Player) -->
+      <section class="page-section" id="section-4" data-section="4">
+        <div class="section-inner">
+          <div class="section-header">
+            <p class="section-kicker">04 / OUR STORY IN MOTION</p>
+            <h2 class="section-title">Press Play on<br><em>Our Favourite Reels.</em></h2>
+            <p class="section-lead">Choose any memory reel below to watch it in our cinematic Spider-Verse theater. Nothing plays until you click.</p>
+          </div>
+          <div class="video-cards-grid" id="motionVideoGrid">
+            <!-- Populated dynamically from SITE_CONFIG.memoryVideos -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: LOVE LETTER (Animated Envelope + Typewriter) -->
+      <section class="page-section" id="section-5" data-section="5">
+        <div class="section-inner">
+          <div class="section-header">
+            <p class="section-kicker">05 / LOVE LETTER</p>
+            <h2 class="section-title">A Letter,<br><em>From Me to You.</em></h2>
+            <p class="section-lead">Open the sealed Spider-Man envelope whenever you need a reminder of how deeply you are loved.</p>
+          </div>
+          <div class="letter-stage">
+            <div class="envelope-container">
+              <button type="button" class="spidey-envelope" id="envelopeBtn" aria-expanded="false">
+                <div class="envelope-flap"></div>
+                <div class="envelope-body">
+                  <div class="wax-seal">♥</div>
+                  <span class="envelope-prompt" id="envelopePrompt">TAP TO OPEN LETTER</span>
+                </div>
+              </button>
+              <div class="letter-actions hidden" id="letterControls">
+                <button type="button" class="btn btn-glass btn-sm" id="replayTypingBtn">Replay Typewriter ↻</button>
+                <button type="button" class="btn btn-glass btn-sm" id="showAllLetterBtn">Show Full Letter</button>
+              </div>
+            </div>
+
+            <div class="letter-paper-wrap hidden" id="letterPaperWrap">
+              <div class="letter-paper">
+                <div class="letter-hearts" id="letterHearts" aria-hidden="true"></div>
+                <div id="letterTypedBody" class="letter-typed-body"></div>
+                <p id="letterSignature" class="letter-signature hidden"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: SPECIAL MOMENTS -->
+      <section class="page-section" id="section-6" data-section="6">
+        <div class="section-inner">
+          <div class="section-header">
+            <p class="section-kicker">06 / SPECIAL MOMENTS</p>
+            <h2 class="section-title">Captured in<br><em>Our Web of Time.</em></h2>
+            <p class="section-lead">Tap any moment card to reveal the little story tucked inside it.</p>
+          </div>
+          <div class="cards-grid-3" id="specialMomentsGrid"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: PHOTO GALLERY (All 10 existing photos + Fullscreen Lightbox) -->
+      <section class="page-section" id="section-7" data-section="7">
+        <div class="section-inner">
+          <div class="section-header">
+            <p class="section-kicker">07 / PHOTO GALLERY</p>
+            <h2 class="section-title">Frames of<br><em>Pure Happiness.</em></h2>
+            <p class="section-lead">Click any photograph to open it in fullscreen with Previous & Next navigation.</p>
+          </div>
+          <div class="gallery-grid" id="photoGalleryGrid"></div>
+          <p class="helper-caption">Tip: Replace image files in <code>media/photos/</code> keeping the same filenames to see your personal photos appear automatically.</p>
+        </div>
+      </section>
+
+      <!-- SECTION 8: OUR TIMELINE -->
+      <section class="page-section" id="section-8" data-section="8">
+        <div class="section-inner">
+          <div class="section-header">
+            <p class="section-kicker">08 / OUR TIMELINE</p>
+            <h2 class="section-title">Chapters of<br><em>Us Together.</em></h2>
+            <p class="section-lead">From day one to right now—and every adventure still waiting ahead.</p>
+          </div>
+          <div class="timeline-list" id="timelineList"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 9: MY FAVOURITE THINGS ABOUT YOU -->
+      <section class="page-section" id="section-9" data-section="9">
+        <div class="section-inner">
+          <div class="section-header">
+            <p class="section-kicker">09 / MY FAVOURITE THINGS ABOUT YOU</p>
+            <h2 class="section-title">Everything That Makes<br><em>You, You.</em></h2>
+            <p class="section-lead">Tap any card to send a little heart spark to your favourite traits.</p>
+          </div>
+          <div class="cards-grid-3" id="favThingsGrid"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 10: REASONS WHY I LOVE YOU -->
+      <section class="page-section" id="section-10" data-section="10">
+        <div class="section-inner">
+          <div class="section-header">
+            <p class="section-kicker">10 / REASONS WHY I LOVE YOU</p>
+            <h2 class="section-title">Infinite Reasons,<br><em>One Heart.</em></h2>
+            <p class="section-lead">Draw a random reason from the Spider-Verse deck or read every single one below.</p>
+          </div>
+          <div class="reason-spotlight glass-card">
+            <span class="spotlight-tag">RANDOM REASON SPOTLIGHT</span>
+            <p id="spotlightReasonText" class="spotlight-text">Because your laugh instantly makes any bad day disappear.</p>
+            <button type="button" class="btn btn-spidey" id="drawReasonBtn">Draw Another Reason ✦</button>
+          </div>
+          <div class="reasons-grid" id="reasonsGrid"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 11: BIRTHDAY WISHES -->
+      <section class="page-section" id="section-11" data-section="11">
+        <div class="section-inner">
+          <div class="section-header">
+            <p class="section-kicker">11 / BIRTHDAY WISHES</p>
+            <h2 class="section-title">Make a Wish,<br><em>Birthday Girl.</em></h2>
+            <p class="section-lead">Tap the birthday candles to make your wish, then read all the wishes I have for your new year.</p>
+          </div>
+          <div class="cake-card glass-card">
+            <div class="candles-row" id="candlesRow"></div>
+            <p id="candleStatus" class="candle-status">Tap each glowing candle to blow it out & lock in your birthday wish! 🎂</p>
+            <button type="button" class="btn btn-glass btn-sm hidden" id="relightCandlesBtn">Relight Candles 🔥</button>
+          </div>
+          <div class="cards-grid-3" id="wishesGrid"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 12: GIFTS AND SURPRISES -->
+      <section class="page-section" id="section-12" data-section="12">
+        <div class="section-inner">
+          <div class="section-header">
+            <p class="section-kicker">12 / GIFTS AND SURPRISES</p>
+            <h2 class="section-title">Unwrap Your<br><em>Special Surprises.</em></h2>
+            <p class="section-lead">Click any animated Spider-Man gift box to unwrap your surprise message inside!</p>
+          </div>
+          <div class="gifts-grid" id="giftsGrid"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 13: CUTE QUESTIONS -->
+      <section class="page-section" id="section-13" data-section="13">
+        <div class="section-inner">
+          <div class="section-header">
+            <p class="section-kicker">13 / CUTE QUESTIONS</p>
+            <h2 class="section-title">Our Little<br><em>Love Quiz.</em></h2>
+            <p class="section-lead">No wrong answers—just cute memories, teasing, and a surprise at the end.</p>
+          </div>
+          <div class="quiz-card glass-card">
+            <div class="quiz-top">
+              <span id="quizProgressLabel">QUESTION 1 / 5</span>
+              <div class="quiz-track"><div id="quizProgressFill" class="quiz-fill"></div></div>
+            </div>
+            <h3 id="quizQuestionText" class="quiz-question"></h3>
+            <div id="quizOptionsGrid" class="quiz-options"></div>
+            <div id="quizReactionBox" class="quiz-reaction hidden"></div>
+            <div class="quiz-nav">
+              <button type="button" class="btn btn-glass" id="quizPrevBtn">← Previous</button>
+              <button type="button" class="btn btn-spidey" id="quizNextBtn" disabled>Next Question →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 14: FUN CHALLENGES -->
+      <section class="page-section" id="section-14" data-section="14">
+        <div class="section-inner">
+          <div class="section-header">
+            <p class="section-kicker">14 / FUN CHALLENGES</p>
+            <h2 class="section-title">Spider-Verse<br><em>Couple Challenges.</em></h2>
+            <p class="section-lead">Spin the challenge wheel or complete each cute mini-challenge together today!</p>
+          </div>
+          <div class="challenge-spinner glass-card">
+            <div>
+              <span class="spotlight-tag">RANDOM CHALLENGE</span>
+              <p id="activeChallengeText" class="spotlight-text">Tap "Spin Challenge" to pick your next mission!</p>
+            </div>
+            <button type="button" class="btn btn-spidey" id="spinChallengeBtn">Spin Challenge 🕸️</button>
+          </div>
+          <div class="cards-grid-3" id="challengesGrid"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 15: OUR FUTURE DREAMS -->
+      <section class="page-section" id="section-15" data-section="15">
+        <div class="section-inner">
+          <div class="section-header">
+            <p class="section-kicker">15 / OUR FUTURE DREAMS</p>
+            <h2 class="section-title">Adventures Still<br><em>Waiting For Us.</em></h2>
+            <p class="section-lead">Everything I dream about doing, visiting, and celebrating with you by my side.</p>
+          </div>
+          <div class="cards-grid-3" id="dreamsGrid"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 16: SECRET MESSAGE -->
+      <section class="page-section" id="section-16" data-section="16">
+        <div class="section-inner">
+          <div class="section-header">
+            <p class="section-kicker">16 / SECRET MESSAGE</p>
+            <h2 class="section-title">Spider-Sense<br><em>Secret Vault.</em></h2>
+            <p class="section-lead">Tap the 3 glowing web nodes in order (1 → 2 → 3) to decode your hidden message.</p>
+          </div>
+          <div class="secret-vault glass-card">
+            <div class="vault-nodes" id="vaultNodes">
+              <button type="button" class="vault-node" data-step="1"><span>01</span><small>Red Heart</small></button>
+              <button type="button" class="vault-node" data-step="2"><span>02</span><small>Blue Web</small></button>
+              <button type="button" class="vault-node" data-step="3"><span>03</span><small>Our Forever</small></button>
+            </div>
+            <p id="vaultStatus" class="vault-status">Locked — Activate Node 01 to begin decoding…</p>
+            <div id="secretMessageReveal" class="secret-message-box hidden">
+              <div class="secret-badge">🔓 DECODED WITH LOVE</div>
+              <h3 id="secretMsgTitle"></h3>
+              <p id="secretMsgBody"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 17: SPECIAL SURPRISE -->
+      <section class="page-section" id="section-17" data-section="17">
+        <div class="section-inner">
+          <div class="section-header">
+            <p class="section-kicker">17 / SPECIAL SURPRISE</p>
+            <h2 class="section-title">A Multiverse<br><em>Golden Ticket.</em></h2>
+            <p class="section-lead">Tap the Spider-Verse portal below to claim your special birthday surprise pass.</p>
+          </div>
+          <div class="portal-stage glass-card">
+            <button type="button" class="portal-btn" id="activatePortalBtn">
+              <span class="portal-ring"></span>
+              <span class="portal-core">✦ CLAIM SURPRISE PASS ✦</span>
+            </button>
+            <div id="portalReward" class="portal-reward hidden">
+              <div class="ticket-card">
+                <p class="eyebrow">OFFICIAL BIRTHDAY PASS • UNLIMITED VALIDITY</p>
+                <h3>One Perfect Date Night + Anything You Wish For</h3>
+                <p>Good for: Late-night drives, your favourite food, zero stress, endless hugs, and my undivided attention—anytime you want to redeem it, Ladduu. ❤️</p>
+                <span class="ticket-code">PASS CODE: LADDUU-SPIDEY-FOREVER</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 18: FINAL BIRTHDAY SURPRISE -->
+      <section class="page-section" id="section-18" data-section="18">
+        <div class="section-inner final-center">
+          <div class="final-halo" aria-hidden="true"></div>
+          <p class="section-kicker">18 / FINAL BIRTHDAY SURPRISE</p>
+          <h2 class="final-heading">One Last Web,<br><em>My Favourite Human.</em></h2>
+          <p class="final-lead">If I could choose one superpower in any universe, it would always be making you smile whenever you need it most.</p>
+          <button type="button" class="btn btn-spidey btn-lg" id="finalSurpriseBtn">
+            Unlock Final Birthday Surprise ✦
+          </button>
+          <div id="finalSurpriseReveal" class="final-reveal glass-card hidden">
+            <div class="final-heart-burst">❤️</div>
+            <h3>Happy Birthday, Ladduu!</h3>
+            <p>You are my favourite adventure, my sweetest calm, and the best chapter of my life. Here is to more laughter, more late-night talks, and a thousand more memories together across every universe.</p>
+            <div class="final-tag">MADE WITH ALL MY HEART • FOREVER YOURS</div>
+            <div class="final-actions">
+              <button type="button" class="btn btn-glass" id="celebrateAgainBtn">Launch Hearts Again ✨</button>
+              <button type="button" class="btn btn-spidey" id="backToStartBtn">Replay From Chapter 01 ↻</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Chapter Navigation Bar (Prev / Next Chapter + Progress) -->
+    <footer class="chapter-footer" id="chapterFooter">
+      <button type="button" class="btn btn-glass btn-sm" id="prevSectionBtn">← Previous Chapter</button>
+      <div class="footer-status">
+        <span id="footerChapterIndicator">Chapter 01 of 18 • Welcome</span>
+      </div>
+      <button type="button" class="btn btn-spidey btn-sm" id="nextSectionBtn">Next Chapter →</button>
+    </footer>
+  </div>
+
+  <!-- Floating Spider-Man Music Player -->
+  <div id="musicPlayer" class="music-player glass-card hidden" role="region" aria-label="Music Player">
+    <button type="button" class="music-play-btn" id="musicPlayBtn" aria-label="Play or pause music">▶</button>
+    <div class="music-meta">
+      <div class="music-title-row">
+        <span class="music-eq" id="musicEq" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="music-title" id="musicTitle">Our Song</span>
+      </div>
+      <span class="music-status" id="musicStatus">Paused — tap play</span>
+    </div>
+    <div class="music-vol-wrap">
+      <button type="button" class="music-mute-btn" id="musicMuteBtn" aria-label="Mute or unmute">🔊</button>
+      <input type="range" id="musicVolume" min="0" max="1" step="0.05" value="0.7" aria-label="Music volume">
+    </div>
+  </div>
+
+  <!-- Cinematic Memory Video Player Modal (Section 4) -->
+  <div id="videoModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+    <div class="modal-card video-modal-card glass-card">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow" id="videoModalTag">MEMORY REEL</p>
+          <h3 id="videoModalTitle">Our First Memory</h3>
+        </div>
+        <button type="button" class="close-btn" id="closeVideoModal" aria-label="Close video player">✕</button>
+      </div>
+      <div class="modal-video-stage">
+        <video id="modalVideoPlayer" playsinline preload="metadata" poster="media/photos/video-poster.jpg"></video>
+        <div id="videoFallbackNotice" class="video-fallback hidden">
+          <div class="fallback-icon">🎬</div>
+          <h4 id="videoFallbackTitle">Memory Video Slot Ready</h4>
+          <p id="videoFallbackText">Add your H.264 MP4 file at the configured path to play this memory here.</p>
+        </div>
+      </div>
+      <div class="custom-player-controls">
+        <button type="button" class="ctrl-btn" id="vpPlayPause" aria-label="Play or pause video">▶ Play</button>
+        <input type="range" id="vpSeek" class="vp-seek" min="0" max="100" value="0" aria-label="Seek video">
+        <span id="vpTime" class="vp-time">0:00 / 0:00</span>
+        <div class="vp-vol">
+          <button type="button" class="ctrl-btn" id="vpMute" aria-label="Mute video">🔊</button>
+          <input type="range" id="vpVolume" min="0" max="1" step="0.05" value="1" aria-label="Video volume">
+        </div>
+        <button type="button" class="ctrl-btn" id="vpFullscreen" aria-label="Toggle fullscreen">⛶ Fullscreen</button>
+      </div>
+      <p id="videoModalDesc" class="modal-desc"></p>
+    </div>
+  </div>
+
+  <!-- Fullscreen Photo Gallery Lightbox Modal (Section 7) -->
+  <div id="lightboxModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+    <div class="lightbox-card glass-card">
+      <button type="button" class="close-btn lightbox-close" id="closeLightbox" aria-label="Close photo viewer">✕</button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo">‹</button>
+      <div class="lightbox-media">
+        <img id="lightboxImg" src="" alt="">
+        <div id="lightboxPlaceholder" class="lightbox-placeholder hidden">
+          <span>📷</span>
+          <p id="lightboxPlaceholderText"></p>
+        </div>
+      </div>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo">›</button>
+      <div class="lightbox-footer">
+        <span id="lightboxCounter">1 / 10</span>
+        <p id="lightboxCaption"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

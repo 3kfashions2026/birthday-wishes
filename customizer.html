@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#06070c">
+  <title>Media & Background Uploader | Spider-Man Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .studio-shell {
+      position: relative;
+      z-index: 6;
+      width: min(1160px, 92%);
+      margin: 0 auto;
+      padding: 36px 0 90px;
+    }
+    .studio-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .studio-note {
+      padding: 18px 22px;
+      margin-bottom: 28px;
+      border-color: rgba(78, 168, 255, 0.35);
+    }
+    .studio-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .studio-tab {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .studio-tab.active {
+      background: linear-gradient(120deg, var(--spidey-red), var(--spidey-blue));
+      border-color: transparent;
+    }
+    .upload-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .upload-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .upload-preview {
+      height: 150px;
+      border-radius: 12px;
+      background: #0a0d18;
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      position: relative;
+      text-align: center;
+      padding: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .upload-preview img,
+    .upload-preview video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .upload-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .file-label {
+      flex: 1;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: linear-gradient(120deg, var(--spidey-red-dark), var(--spidey-red) 55%, var(--spidey-blue));
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .file-label.blue {
+      background: rgba(27, 110, 194, 0.35);
+      border: 1px solid rgba(78, 168, 255, 0.45);
+    }
+    .file-label input {
+      display: none;
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+    }
+    .status-pill.saved {
+      background: rgba(52, 211, 153, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+    }
+    .toast-bar {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 95;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: linear-gradient(120deg, var(--spidey-red), var(--spidey-blue));
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.6);
+    }
+    @media (max-width: 960px) {
+      .upload-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .upload-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-gradient is-visible"></div>
+    <div class="bg-overlay"></div>
+    <div class="bg-web-pattern"></div>
+  </div>
+
+  <main class="studio-shell">
+    <div class="studio-topbar">
+      <div>
+        <p class="eyebrow">SPIDER-VERSE MEDIA STUDIO</p>
+        <h1 class="section-title" style="margin:0">Upload Photos & Videos <em>From Gallery</em></h1>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn btn-glass btn-sm" id="clearAllBtn">Reset All Uploads</button>
+        <a href="index.html" class="btn btn-spidey">Open Birthday Website →</a>
+      </div>
+    </div>
+
+    <div class="glass-card studio-note">
+      <strong>How this works:</strong> Pick any photo, video, or song directly from your phone gallery or laptop files. Everything saves automatically in your browser so you can preview it right away in <a href="index.html" style="color:#6dc0ff;text-decoration:underline">index.html</a>.
+      <div class="tiny muted" style="margin-top:6px">
+        Tip for GitHub Pages: If you later share the website online with Ladduu on another device, also copy your chosen files into <code>media/photos/</code>, <code>media/videos/</code>, and <code>media/backgrounds/</code> (and update paths in <code>script.js</code>).
+      </div>
+    </div>
+
+    <div class="studio-tabs" role="tablist">
+      <button type="button" class="studio-tab active" data-tab="backgrounds">1–18 Page Backgrounds</button>
+      <button type="button" class="studio-tab" data-tab="gallery">Photo Gallery (10)</button>
+      <button type="button" class="studio-tab" data-tab="videos">Memory Videos (1–4)</button>
+      <button type="button" class="studio-tab" data-tab="music">Background Music</button>
+    </div>
+
+    <section id="tab-backgrounds" class="upload-grid"></section>
+    <section id="tab-gallery" class="upload-grid hidden"></section>
+    <section id="tab-videos" class="upload-grid hidden"></section>
+    <section id="tab-music" class="upload-grid hidden"></section>
+  </main>
+
+  <div id="toastBar" class="toast-bar hidden">Saved!</div>
+
+  <script>
+    const SECTION_TITLES = [
+      "Welcome", "Our Beginning", "Beautiful Memories", "Our Story in Motion",
+      "Love Letter", "Special Moments", "Photo Gallery", "Our Timeline",
+      "My Favourite Things About You", "Reasons Why I Love You", "Birthday Wishes",
+      "Gifts and Surprises", "Cute Questions", "Fun Challenges", "Our Future Dreams",
+      "Secret Message", "Special Surprise", "Final Birthday Surprise"
+    ];
+
+    const MEMORY_TITLES = [
+      "Video 1 – Our First Memory",
+      "Video 2 – Beautiful Moments",
+      "Video 3 – Special Memories",
+      "Video 4 – Beach day"
+    ];
+
+    let dbPromise = null;
+    function getDB() {
+      if (dbPromise) return dbPromise;
+      dbPromise = new Promise((resolve, reject) => {
+        const req = indexedDB.open("SpiderBirthdayMediaDB", 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains("media")) {
+            db.createObjectStore("media", { keyPath: "key" });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+      return dbPromise;
+    }
+
+    async function saveMedia(key, file, mediaType) {
+      const db = await getDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction("media", "readwrite");
+        tx.objectStore("media").put({ key, blob: file, mediaType, name: file.name, updatedAt: Date.now() });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function deleteMedia(key) {
+      const db = await getDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction("media", "readwrite");
+        tx.objectStore("media").delete(key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function getAllMediaMap() {
+      const db = await getDB();
+      return new Promise((resolve) => {
+        const tx = db.transaction("media", "readonly");
+        const req = tx.objectStore("media").getAll();
+        req.onsuccess = () => {
+          const map = {};
+          (req.result || []).forEach((item) => { map[item.key] = item; });
+          resolve(map);
+        };
+        req.onerror = () => resolve({});
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toastBar");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.add("hidden"), 2500);
+    }
+
+    function renderPreview(container, item) {
+      container.innerHTML = "";
+      if (!item || !item.blob) {
+        container.textContent = "Using default media from project folder";
+        return;
+      }
+      const url = URL.createObjectURL(item.blob);
+      if (item.mediaType === "video") {
+        const v = document.createElement("video");
+        v.src = url;
+        v.muted = true;
+        v.loop = true;
+        v.autoplay = true;
+        v.playsInline = true;
+        container.appendChild(v);
+      } else if (item.mediaType === "audio") {
+        const a = document.createElement("audio");
+        a.src = url;
+        a.controls = true;
+        a.style.width = "100%";
+        container.appendChild(a);
+      } else {
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = item.name || "Uploaded image";
+        container.appendChild(img);
+      }
+    }
+
+    async function renderStudio() {
+      const savedMap = await getAllMediaMap();
+
+      // 1) Backgrounds 1..18
+      const bgWrap = document.getElementById("tab-backgrounds");
+      bgWrap.innerHTML = "";
+      SECTION_TITLES.forEach((title, idx) => {
+        const secNum = idx + 1;
+        const key = `bg-${secNum}`;
+        const saved = savedMap[key];
+        const card = document.createElement("article");
+        card.className = "glass-card upload-card";
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <strong>Page ${String(secNum).padStart(2, "0")}: ${title}</strong>
+            <span class="status-pill ${saved ? "saved" : ""}">${saved ? "CUSTOM" : "DEFAULT"}</span>
+          </div>
+          <div class="upload-preview"></div>
+          <div class="upload-actions">
+            <label class="file-label">📷 Upload Photo<input type="file" accept="image/*"></label>
+            <label class="file-label blue">🎬 Upload Video<input type="file" accept="video/*"></label>
+          </div>
+          ${saved ? '<button type="button" class="btn btn-glass btn-sm remove-btn">Reset to Default</button>' : ""}
+        `;
+        renderPreview(card.querySelector(".upload-preview"), saved);
+        const inputs = card.querySelectorAll("input[type='file']");
+        inputs[0].addEventListener("change", async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          await saveMedia(key, file, "image");
+          showToast(`Saved background photo for Page ${secNum}!`);
+          renderStudio();
+        });
+        inputs[1].addEventListener("change", async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          await saveMedia(key, file, "video");
+          showToast(`Saved background video for Page ${secNum}!`);
+          renderStudio();
+        });
+        card.querySelector(".remove-btn")?.addEventListener("click", async () => {
+          await deleteMedia(key);
+          showToast(`Reset Page ${secNum} background.`);
+          renderStudio();
+        });
+        bgWrap.appendChild(card);
+      });
+
+      // 2) Photo Gallery 1..10
+      const galWrap = document.getElementById("tab-gallery");
+      galWrap.innerHTML = "";
+      for (let i = 0; i < 10; i++) {
+        const key = `gallery-${i}`;
+        const saved = savedMap[key];
+        const card = document.createElement("article");
+        card.className = "glass-card upload-card";
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <strong>Gallery Photo ${String(i + 1).padStart(2, "0")}</strong>
+            <span class="status-pill ${saved ? "saved" : ""}">${saved ? "CUSTOM" : "DEFAULT"}</span>
+          </div>
+          <div class="upload-preview"></div>
+          <div class="upload-actions">
+            <label class="file-label">📷 Choose Photo From Gallery<input type="file" accept="image/*"></label>
+          </div>
+          ${saved ? '<button type="button" class="btn btn-glass btn-sm remove-btn">Reset to Default</button>' : ""}
+        `;
+        renderPreview(card.querySelector(".upload-preview"), saved);
+        card.querySelector("input").addEventListener("change", async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          await saveMedia(key, file, "image");
+          showToast(`Saved Gallery Photo ${i + 1}!`);
+          renderStudio();
+        });
+        card.querySelector(".remove-btn")?.addEventListener("click", async () => {
+          await deleteMedia(key);
+          showToast(`Reset Gallery Photo ${i + 1}.`);
+          renderStudio();
+        });
+        galWrap.appendChild(card);
+      }
+
+      // 3) Memory Videos 1..4
+      const vidWrap = document.getElementById("tab-videos");
+      vidWrap.innerHTML = "";
+      MEMORY_TITLES.forEach((label, i) => {
+        const key = `memory-${i}`;
+        const saved = savedMap[key];
+        const card = document.createElement("article");
+        card.className = "glass-card upload-card";
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <strong>${label}</strong>
+            <span class="status-pill ${saved ? "saved" : ""}">${saved ? "CUSTOM" : "DEFAULT"}</span>
+          </div>
+          <div class="upload-preview"></div>
+          <div class="upload-actions">
+            <label class="file-label blue">🎬 Choose Video From Gallery<input type="file" accept="video/*"></label>
+          </div>
+          ${saved ? '<button type="button" class="btn btn-glass btn-sm remove-btn">Reset to Default</button>' : ""}
+        `;
+        renderPreview(card.querySelector(".upload-preview"), saved);
+        card.querySelector("input").addEventListener("change", async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          await saveMedia(key, file, "video");
+          showToast(`Saved ${label}!`);
+          renderStudio();
+        });
+        card.querySelector(".remove-btn")?.addEventListener("click", async () => {
+          await deleteMedia(key);
+          showToast(`Reset ${label}.`);
+          renderStudio();
+        });
+        vidWrap.appendChild(card);
+      });
+
+      // 4) Background Music
+      const musWrap = document.getElementById("tab-music");
+      musWrap.innerHTML = "";
+      const musSaved = savedMap["custom-music"];
+      const mCard = document.createElement("article");
+      mCard.className = "glass-card upload-card";
+      mCard.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <strong>Our Birthday Song (music.mp3)</strong>
+          <span class="status-pill ${musSaved ? "saved" : ""}">${musSaved ? "CUSTOM" : "DEFAULT"}</span>
+        </div>
+        <div class="upload-preview"></div>
+        <div class="upload-actions">
+          <label class="file-label">🎵 Choose Audio File<input type="file" accept="audio/*"></label>
+        </div>
+        ${musSaved ? '<button type="button" class="btn btn-glass btn-sm remove-btn">Reset to Default</button>' : ""}
+      `;
+      renderPreview(mCard.querySelector(".upload-preview"), musSaved);
+      mCard.querySelector("input").addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        await saveMedia("custom-music", file, "audio");
+        showToast("Saved custom background song!");
+        renderStudio();
+      });
+      mCard.querySelector(".remove-btn")?.addEventListener("click", async () => {
+        await deleteMedia("custom-music");
+        showToast("Reset background song.");
+        renderStudio();
+      });
+      musWrap.appendChild(mCard);
+    }
+
+    document.querySelectorAll(".studio-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".studio-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        const target = tab.dataset.tab;
+        ["backgrounds", "gallery", "videos", "music"].forEach((id) => {
+          document.getElementById(`tab-${id}`).classList.toggle("hidden", id !== target);
+        });
+      });
+    });
+
+    document.getElementById("clearAllBtn").addEventListener("click", async () => {
+      const db = await getDB();
+      await new Promise((resolve) => {
+        const tx = db.transaction("media", "readwrite");
+        tx.objectStore("media").clear();
+        tx.oncomplete = () => resolve();
+      });
+      showToast("Cleared all custom uploads.");
+      renderStudio();
+    });
+
+    renderStudio();
+  </script>
+</body>
+</html>

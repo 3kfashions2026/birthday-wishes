@@ -1,0 +1,1 @@
+Place your transparent PNG or WebP stickers in this folder. See README.txt for how to display them.

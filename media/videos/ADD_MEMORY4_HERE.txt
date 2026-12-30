@@ -1,0 +1,5 @@
+Save your 4th memory video here as:
+media/videos/memory4.mp4
+
+Use browser-compatible H.264 MP4 (with AAC audio) for Chrome, Edge, and mobile compatibility.
+Then set `isPlaceholder: false` on Video 4 inside SITE_CONFIG.memoryVideos in script.js if you want to remove the placeholder badge.

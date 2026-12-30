@@ -1,0 +1,2 @@
+Your existing song is loaded from media/music.mp3 so existing paths keep working.
+If you prefer storing songs inside media/music/, place your MP3 here (e.g. media/music/our-song.mp3) and update `musicFile` in script.js.
